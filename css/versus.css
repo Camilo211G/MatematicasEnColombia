@@ -1,0 +1,225 @@
+body{
+    background-image: url("../img/Fondos/FondoVS.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.vs-contenedor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    gap: 300px;
+}
+
+.vs-personaje {
+    width: 300px;
+    height: 300px;
+    margin: 100px;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    opacity: 0; /* ocultos al inicio */
+    animation: aparecerDesdeLados 1s ease-out forwards;
+}
+
+/* Primer personaje: desde la izquierda */
+.vs-personaje:nth-child(1) {
+    transform: translateX(-200%); /* arranca fuera de pantalla a la izquierda */
+    animation-delay: 1.2s; /* espera a que termine el logo */
+}
+
+/* Segundo personaje: desde la derecha */
+.vs-personaje:nth-child(3) {
+    transform: translateX(200%); /* arranca fuera de pantalla a la derecha */
+    animation-delay: 1.2s; /* entra un poquito después */
+}
+
+/* Animación */
+@keyframes aparecerDesdeLados {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0); /* llegan a su posición normal */
+    }
+}
+
+.vs-logo{
+    /*
+    margin: 0 20px;
+    position: absolute;
+    width: 500px;
+    height: 100vh;
+    z-index: 10;*/
+    margin: 0 20px;
+    position: absolute;
+    top: -100%; /* inicia fuera de la pantalla */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 100vh;
+    z-index: 10;
+
+
+    animation: rebotePantalla 0.5s ease-out forwards;
+}
+
+/* Animación con rebote */
+@keyframes rebotePantalla {
+    0% {
+        top: -100%;
+        opacity: 0;
+    }
+    60% {
+        top: 10%; /* pasa un poco más abajo para simular caída */
+        opacity: 1;
+    }
+    80% {
+        top: -5%; /* sube un poco simulando rebote */
+    }
+    100% {
+        top: 0; /* queda fijo ocupando toda la pantalla */
+    }
+}
+
+/* ===== MEDIA QUERIES PARA RESPONSIVE ===== */
+/* 🔹 1920x1080 (pantallas grandes) */
+@media (max-width: 1920px) and (max-height: 1080px) {
+    .vs-contenedor { gap: 280px; }
+    .vs-personaje { width: 300px; height: 300px; margin: 100px; }
+    .vs-logo { width: 480px; }
+}
+
+/* 🔹 1600x900 */
+@media (max-width: 1600px) and (max-height: 900px) {
+    .vs-contenedor { gap: 240px; }
+    .vs-personaje { width: 260px; height: 260px; margin: 80px; }
+    .vs-logo { width: 420px; }
+}
+
+/* 🔹 1366x768 */
+@media (max-width: 1366px) and (max-height: 768px) {
+    .vs-contenedor { gap: 200px; }
+    .vs-personaje { width: 230px; height: 230px; margin: 70px; }
+    .vs-logo { width: 380px; }
+}
+
+/* 🔹 1280x720 */
+@media (max-width: 1280px) and (max-height: 720px) {
+    .vs-contenedor { gap: 180px; }
+    .vs-personaje { width: 210px; height: 210px; margin: 60px; }
+    .vs-logo { width: 350px; }
+}
+
+@media (max-width: 1077px) and (max-height: 870px) {
+    .vs-contenedor { gap: 150px; }
+    .vs-personaje { width: 190px; height: 190px; margin: 50px; }
+
+    .vs-logo {
+        position: fixed;
+        content: url("../img/Escenarios/VS_LOG.png");
+        width: 240px;
+        height: auto;
+    }
+
+    @keyframes rebotePantalla {
+    0% {
+        top: -100%;
+        opacity: 0;
+    }
+    60% {
+        top: 10%; /* pasa un poco más abajo para simular caída */
+        opacity: 1;
+    }
+    80% {
+        top: -5%; /* sube un poco simulando rebote */
+    }
+    100% {
+        top: 0; /* queda fijo ocupando toda la pantalla */
+    }
+}
+}
+
+/* 🔹 720x1600 (pantallas altas tipo móvil vertical o monitor girado) */
+@media (max-width: 720px) and (max-height: 1600px) { 
+    .vs-contenedor {
+        flex-direction: column;
+        gap: 60px;
+        height: auto;
+        margin-top: 120px;
+    }
+
+    .vs-personaje {
+        width: 220px;
+        height: 220px;
+        margin: 20px 0;
+    }
+
+    /* El logo no usamos content: url() */
+    .vs-logo {
+        width: 240px;
+        height: auto;
+    }
+
+    /* Mantener la animación igual que la original */
+    @keyframes rebotePantalla {
+        0% { top: -100%; opacity: 0; }
+        60% { top: 10%; opacity: 1; }
+        80% { top: -5%; }
+        100% { top: 0; }
+    }
+}
+
+
+/* 🔹 480x800 (teléfonos medianos) */
+@media (max-width: 480px) and (max-height: 800px) {
+    .vs-contenedor {
+        flex-direction: column;
+        gap: 40px;
+        margin-top: 80px;
+    }
+    .vs-personaje {
+        width: 180px;
+        height: 180px;
+        margin: 10px 0;
+    }
+    .vs-logo {
+        width: 240px;
+        height: auto;
+    }
+}
+
+/* 🔹 360x640 (teléfonos pequeños) */
+@media (max-width: 360px) and (max-height: 640px) {
+    .vs-contenedor {
+        flex-direction: column;
+        gap: 30px;
+        margin-top: 60px;
+    }
+    .vs-personaje {
+        width: 150px;
+        height: 150px;
+        margin: 5px 0;
+    }
+    .vs-logo {
+        width: 240px;
+        height: auto;
+    }
+}

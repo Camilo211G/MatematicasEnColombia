@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego -  Quiz</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <div class="titulos">
+        <img class="titulo_mat" id="tto_mat" src="./img/Palabras/Matematicas.png" alt="Matematicas">
+        <img class="titulo_en" id="tto_en" src="./img/Palabras/En.png" alt="En">
+        <img class="titulo_matematicas" id="tto_col" src="./img/Palabras/Colombia.png" alt="Colombia">
+    </div>
+
+        <div class="botones-contenedor">
+            <button class="boton_iniciar" id="btn-iniciar-juego"></button>
+            <button class="boton_opcion" id="btn-opciones"></button>
+        </div>
+
+        <button class="boton_creditos" id="btn-creditos"></button>
+
+    <!-- Ventana emergente tipo madera de opciones -->
+    <div id="popup-opciones" class="popup-madera">
+       <img src="./img/Botones/Opciones.png" alt="Opciones" class="titulo_opcion">
+       <span id="cerrar-popup" class="popup-cerrar"></span>
+       
+       <!--Audio-->
+       <audio id="audio-musica" autoplay loop>
+            <source src="audio/musica-ambiente.mp3" type="audio/mpeg">
+       </audio>
+
+        <div class="control-musica">
+        <!-- Botón redondo de música -->
+            <div id="btn-musica" class="btn-musica"></div>
+
+            <!-- Contenedor barra grande -->
+            <div class="barra-contenedor">
+                <div class="bloque" data-nivel="1"></div>
+                <div class="bloque" data-nivel="2"></div>
+                <div class="bloque" data-nivel="3"></div>
+                <div class="bloque" data-nivel="4"></div>
+                <div class="bloque" data-nivel="5"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ventana emergente tipo madera de creditos -->
+    <div id="popup-creditos" class="popup-madera2">
+       <img src="./img/Botones/Creditos.png" alt="Creditos" class="titulo_credito">
+       <span id="cerrar-popup-creditos" class="popup-cerrar"></span>
+       
+       <div class="contenedor-creditos">
+        <div class="creditos-scroll">
+            <p class="titulo">Desarrollado por:</p>
+            <p>Alumnos de la carrera de <br> Ingeniería en Sistemas Computacionales</p> 
+            <p class="titulo">Diseño del videojuego:</p>
+            <p>Icza Irazy Ramos Netro</p>
+            <p class="titulo">Backend:</p>
+            <p>Ramsés Neftaly Rodríguez Macías</p>
+            <p>Camilo Andrés Aldana Rodríguez</p>   
+            <p class="titulo">Frontend:</p>
+            <p>Miguel Angel Méndez Hernández</p>
+        </div>
+       </div>
+    </div>
+
+    <script src="./js/script.js"></script>
+    <script src="./js/audio.js"></script>
+
+</body>
+</html>

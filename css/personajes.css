@@ -1,0 +1,488 @@
+body {
+    background-image: url("../img/Fondos/SeleccionDecorado.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    min-height: 90vh;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Cronómetro */
+.cronometro {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px #000;
+}
+
+/* Título */
+
+.titulos {
+    display: flex;
+    flex-direction: row; /* Cambia a fila */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 30px; /* Espaciado entre los títulos */
+    margin-bottom: 60px;
+}
+
+.titulo_personaje {
+    width: 470px;
+}
+
+.titulo_escoge {
+    width: 300px;
+}
+
+.titulo_un {
+    width: 120px;
+}
+
+/* Contenedor de personajes */
+.personajes-contenedor {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    margin: 30px auto 0;
+    max-height: 300px;
+}
+
+/* Botones de navegación */
+.btn_der,
+.btn_izq {
+    width: 200px;
+    height: 200px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    transition: transform 0.15s;
+    background-color: transparent; /* Elimina cualquier fondo adicional */
+    box-shadow: none; /* Elimina sombras */
+}
+
+.btn_der {
+    background-image: url("../img/Botones/Derecha.png");
+    margin-left: 100px;
+}
+
+.btn_izq {
+    background-image: url("../img/Botones/Izquierda.png");
+    margin-right: 100px;
+}
+
+.btn_der:active,
+.btn_izq:active {
+    transform: scale(0.95);
+}
+
+/* Personajes */
+.personaje {
+    width: 350px;
+    height: 350px;
+    /*margin: 0 5px;*/
+    opacity: 1;
+    display: flex;
+    position: absolute;
+    left: 0;
+    right: 0;
+    /*top: 100px;*/
+    bottom: 120px;
+    transition: none;
+}
+
+/* Animaciones horizontales */
+.slide-in-right  { animation: slideInRight 0.4s forwards; }
+.slide-in-left   { animation: slideInLeft 0.4s forwards; }
+.slide-out-right { animation: slideOutRight 0.4s forwards; }
+.slide-out-left  { animation: slideOutLeft 0.4s forwards; }
+
+@keyframes slideInRight {
+    0%   { transform: translateX(100%); opacity: 0; }
+    100% { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes slideInLeft {
+    0%   { transform: translateX(-100%); opacity: 0; }
+    100% { transform: translateX(0);     opacity: 1; }
+}
+
+@keyframes slideOutRight {
+    0%   { transform: translateX(0);    opacity: 1; }
+    100% { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes slideOutLeft {
+    0%   { transform: translateX(0);     opacity: 1; }
+    100% { transform: translateX(-100%); opacity: 0; }
+}
+
+/* Centrar el contenedor de personajes */
+.personajes-lista {
+    flex: 1;
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    padding: 20px;
+    min-width: 300px;
+    min-height: 300px;
+    top: 80px;
+}
+
+/* Botón elegir */
+.btn_elegir {
+    width: 250px;
+    height: 250px;
+    background-image: url("../img/Botones/Listo.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 0;
+    display: block;
+    position: relative;
+    background-color: transparent; /* Elimina cualquier fondo adicional */
+    box-shadow: none; /* Elimina sombras */
+    transition: transform 0.15s;
+    margin-top: 10px;
+}
+
+.btn_elegir:active {
+    transform: scale(0.95);
+}
+
+.btn_elegir.elegido{
+    width: 250px;
+    height: 250px;
+    background-image: url("../img/Botones/Listo2.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    outline: none;
+    padding: 0;
+    cursor: not-allowed;
+    display: block;
+    position: relative;
+    background-color: transparent; /* Elimina cualquier fondo adicional */
+    box-shadow: none; /* Elimina sombras */
+    transition: transform 0.15s;
+    margin-top: 10px;
+}
+
+/* Personaje seleccionado */
+.personaje-seleccionado {
+    border: 6px solid #ffe600;
+    box-shadow: 0 0 24px #ffe60088;
+    border-radius: 20px;
+    z-index: 2;
+    box-shadow: 0 0 24px #ffe60088;
+    border-radius: 20px;
+}
+
+/* ===== MEDIA QUERIES PARA RESPONSIVE ===== */
+/* 📱 Celulares (hasta 480px) */
+@media (max-width: 480px) {
+
+  body {
+    background-attachment: fixed;
+    background-size: cover;
+    justify-content: flex-start;
+    padding-top: 20px;
+    /*overflow-y: auto;*/
+  }
+
+  .cronometro {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+
+  .titulos {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  .titulo_personaje {
+    width: 80%;
+    height: auto;
+  }
+
+  .titulo_escoge {
+    width: 50%;
+  }
+
+  .titulo_un {
+    width: 80px;
+  }
+
+  .personajes-contenedor {
+    flex-direction: row;
+    max-height: none;
+    margin: 10px 0;
+  }
+
+  .btn_der, .btn_izq {
+    position: fixed;
+    width: 90px;
+    height: 90px;
+  }
+
+  .btn_der{
+    right: 10px;
+    top: 50%;
+  }
+
+  .btn_izq{
+    left: 10px;
+    top: 50%;
+  }
+
+  .personajes-lista {
+    position: relative;
+    height: 250px;
+    width: 10px;
+    top: 0;
+  }
+
+  .personaje {
+    position: fixed;
+    width: 180px;
+    height: 180px;
+    left: 28%;
+    bottom: 30%;
+  }
+
+  .btn_elegir,
+  .btn_elegir.elegido {
+    width: 150px;
+    height: 150px;
+    margin-top: 20px;
+  }
+}
+
+/* 📲 Tablets (481px–768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+
+  .cronometro {
+    font-size: 1.5rem;
+  }
+
+  .titulos {
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 40px;
+  }
+
+  .titulo_personaje {
+    width: 350px;
+  }
+
+  .titulo_escoge {
+    width: 220px;
+  }
+
+  .titulo_un {
+    width: 100px;
+  }
+
+  .personajes-contenedor {
+    flex-direction: column;
+    justify-content: center;
+    margin: 20px auto;
+  }
+/*1974*/
+  .btn_der, .btn_izq {
+    position: fixed;
+    width: 150px;
+    height: 150px;
+    margin: 0;
+  }
+
+  .btn_izq{
+    left: 5vw;
+  }
+
+  .btn_der{
+    right: 5vw;
+  }
+
+  .personajes-lista {
+    height: 300px;
+    top: 40px;
+    right: -40px;
+  }
+
+  .personaje {
+    width: 250px;
+    height: 250px;
+    right: -50px;
+    bottom: 80px;
+  }
+
+  .btn_elegir,
+  .btn_elegir.elegido {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+/* 💻 Laptops (769px–1200px) */
+@media (min-width: 769px) and (max-width: 1200px) {
+
+  .cronometro {
+    font-size: 1.8rem;
+  }
+
+  .titulos {
+    gap: 20px;
+    margin-bottom: 50px;
+  }
+
+  .titulo_personaje {
+    width: 400px;
+  }
+
+  .titulo_escoge {
+    width: 260px;
+  }
+
+  .titulo_un {
+    width: 110px;
+  }
+
+  .personajes-contenedor {
+    gap: 10px;
+    margin: 20px auto;
+  }
+
+  .btn_der, .btn_izq {
+    width: 160px;
+    height: 160px;
+    margin: 0 40px;
+  }
+
+  .personaje {
+    width: 300px;
+    height: 300px;
+    bottom: 100px;
+  }
+
+  .btn_elegir,
+  .btn_elegir.elegido {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+/* 🖥️ PCs grandes (+1200px) */
+@media (min-width: 1201px) {
+
+  .titulo_personaje {
+    width: 470px;
+  }
+
+  .titulo_escoge {
+    width: 300px;
+  }
+
+  .titulo_un {
+    width: 120px;
+  }
+
+  .btn_der, .btn_izq {
+    width: 200px;
+    height: 200px;
+  }
+
+  .personaje {
+    width: 350px;
+    height: 350px;
+  }
+
+  .btn_elegir,
+  .btn_elegir.elegido {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+/* 🧭 Pantallas altas y angostas (1600x720, monitores verticales) */
+@media (max-width: 420px) and (min-height: 1200px) {
+
+  body {
+    background-attachment: scroll;
+    background-size: cover;
+    overflow-y: auto;
+    justify-content: flex-start;
+    padding-top: 40px;
+  }
+
+  .titulos {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .titulo_personaje {
+    width: 320px;
+  }
+
+  .titulo_escoge {
+    width: 220px;
+  }
+
+  .titulo_un {
+    width: 90px;
+  }
+
+  .personajes-contenedor {
+    flex-direction: column;
+    align-items: center;
+    margin: 20px auto;
+  }
+
+  .btn_der, .btn_izq {
+    width: 120px;
+    height: 120px;
+    margin: 0;
+  }
+
+  .personajes-lista {
+    height: 350px;
+    top: 40px;
+  }
+
+  .personaje {
+    width: 250px;
+    height: 250px;
+    bottom: 70px;
+  }
+
+  .btn_elegir,
+  .btn_elegir.elegido {
+    width: 180px;
+    height: 180px;
+    margin-top: 30px;
+  }
+}

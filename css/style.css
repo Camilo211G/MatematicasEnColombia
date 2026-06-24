@@ -1,0 +1,758 @@
+body{
+    background-image: url("../img/Fondos/InicioDecorado.png");
+    background-size: cover;
+    background-attachment: fixed;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden; /* Evita el scroll */
+    padding: 0; /* Elimina cualquier margen interno */
+}
+
+.titulos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* Espaciado entre los títulos */
+    margin: 30px auto; /* Reduce el margen superior e inferior */
+}
+
+.titulo_mat {
+    width: 750px; /* Ajusta el ancho */
+    height: auto; /* Mantén la proporción */
+}
+
+.titulo_en{
+    width: 150px; /* Ajusta el ancho */
+    height: auto; /* Mantén la proporción */
+}
+
+.titulo_matematicas {
+    width: 850px; /* Ajusta el ancho */
+    height: auto; /* Mantén la proporción */
+}
+
+/*ANIMACIONES PARA EL TITULO DE LA APLICACION*/
+/* Animación tipo "latido/zoom" */
+@keyframes zoomPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.10); } /* Zoom máximo */
+}
+
+/* Aplicar a cada título con diferentes tiempos */
+.titulo_mat{
+    animation: zoomPulse 0.9s infinite ease-in-out;
+}
+
+.titulo_en{
+    animation: zoomPulse 1.1s infinite ease-in-out;
+    animation-delay: 0.3s;
+}
+
+.titulo_matematicas{
+    animation: zoomPulse 1.4s infinite ease-in-out;
+    animation-delay: 0.6s;
+}
+
+
+/*ESTILOS DE LOS BOTONES DE LA PAGINA PRINCIPAL (INCIO)*/
+.boton_iniciar {
+    background-image: url("../img/Botones/Comenzar.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 280px;
+    height: 200px;
+    display: inline-block;
+   margin: 0 30px 0 5px; /* Reduce el margen superior e inferior */
+    transition: transform 0.1s;
+
+    /* 🔑 Elimina estilos por defecto del <button> */
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    outline: none;
+    cursor: pointer;
+}
+
+/*CUANDO SE LE DA CLIC*/
+.boton_iniciar:active {
+    transform: scale(0.95);
+}
+
+.boton_opcion{
+    background-image: url("../img/Botones/Opciones.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 280px;
+    height: 200px;
+    display: inline-block;
+    margin: 0 5px 0 30px; /* Reduce el margen superior e inferior
+    transition: transform 0.1s;
+
+    /* 🔑 Elimina estilos por defecto del <button> */
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    outline: none;
+    cursor: pointer;
+}
+
+.boton_opcion:active {
+    transform: scale(0.95);
+}
+
+.botones-contenedor {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0; /* Espaciado entre los botones */
+    margin: 5px 100px 0; /* Reduce el margen superior e inferior */
+}
+
+.boton_creditos{
+    background-image: url("../img/Botones/Creditos.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 280px;
+    height: 200px;
+    display: block;
+   /* margin: 0 10px 0 60px; /* Reduce el margen superior e inferior */
+    transition: transform 0.1s;
+    margin: -70px 300px;
+    /* 🔑 Elimina estilos por defecto del <button> */
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    outline: none;
+    cursor: pointer;
+}
+
+.boton_creditos:active {
+    transform: scale(0.95);
+}
+
+/* 🔥 Animación tipo tambaleo continuo */
+@keyframes wobble {
+    0%   { transform: translateY(0) rotate(0deg) scale(1); }
+    10%  { transform: translateY(-6px) rotate(-4deg) scale(1.03); }
+    30%  { transform: translateY(0) rotate(3deg) scale(0.98); }
+    50%  { transform: translateY(-8px) rotate(-3deg) scale(1.05); }
+    70%  { transform: translateY(0) rotate(2deg) scale(1); }
+    100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+/* Los tres botones se mueven en loop */
+.boton_iniciar,
+.boton_opcion,
+.boton_creditos {
+    animation-name: wobble;
+    animation-iteration-count: infinite;
+    animation-timing-function: cubic-bezier(.2,.9,.3,1);
+}
+
+/* Ritmo diferente para cada botón */
+.boton_iniciar { animation-duration: 1s;   animation-delay: 0s; }
+.boton_opcion  { animation-duration: 1.2s; animation-delay: 0.1s; }
+.boton_creditos{ animation-duration: 1.4s; animation-delay: 0.2s; }
+
+
+/*ESTILO PARA LA VENTANA EMERGENTE DE OPCIONES*/
+/* Popup madera */
+.popup-madera, .popup-madera2 { 
+    background-image: url("../img/Escenarios/Menu.png");
+    background-size: contain;
+    background-position: top center; /* Centrado en la parte superior */
+    background-repeat: no-repeat;
+    position: fixed;
+    top: -100px; /* Ajusta la posición inicial */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px; /* Ajusta el tamaño */
+    z-index: 1000;
+    pointer-events: none;
+    text-align: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    margin: 0;
+}
+
+:is(.popup-madera, .popup-madera2).visible {
+    pointer-events: auto;
+    animation: aparecer-rebote-arriba 0.7s ease-out forwards;
+}
+
+@keyframes aparecer-rebote-arriba {
+    0% { top: -100px; opacity: 0; } /* Ajusta la posición inicial */
+    60% { top: 50px; opacity: 1; }
+    80% { top: 20px; }
+    100% { top: 0; opacity: 1; }
+}
+
+.titulo_opcion, .titulo_credito {
+    margin-top: 65px;
+    width: 390px;
+    height: 125px;
+}
+
+.popup-cerrar{
+    position: absolute;
+    top: 90px;
+    left: 90%;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    background-image: url("../img/Botones/X.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.popup-cerrar:active {
+    transform: scale(0.95);
+}
+
+:is(.popup-madera, .popup-madera2).cerrando{
+    pointer-events: none;
+    animation: cerrar-rebote-arriba 0.6s ease-in forwards;
+}
+
+/* Animación: se va hacia arriba con rebote */
+@keyframes cerrar-rebote-arriba {
+    0% {
+        top: 20px;
+        opacity: 1;
+    }
+    20% {
+        top: 10px; /* Rebote ligero hacia arriba */
+    }
+    100% {
+        top: -200px; /* Sale de pantalla */
+        opacity: 0;
+    }
+}
+
+/*ESTILO PARA EL BOTON DE MUSICA*/
+.control-musica {
+    margin-top: 20px;
+    margin-left: 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Botón redondo */
+.btn-musica {
+  width: 100px;
+  height: 100px;
+  background-image: url("../img/Botones/Musica.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.btn-musica.off{
+    width: 100px;
+    height: 100px;
+    background-image: url("../img/Botones/NoMusica.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.btn-musica:active {
+    transform: scale(0.95);
+}
+
+/* Contenedor de la barra grande (siempre visible) */
+.barra-contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-image: url("../img/volumen/Volumen.png"); /* la barra marrón de fondo */
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 500px;  
+  height: 80px;
+  padding: 10px 20px;
+  gap: 10px;
+  margin-top: 28px;
+  margin-left: 35px;
+}
+
+/* Barritas amarillas (apagadas = invisibles) */
+.bloque {
+  width: 90px;
+  height: 100px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  cursor: pointer;  
+    transition: width 0.3s ease; /* Transición suave para el cambio de opacidad */
+}
+
+.bloque.activa {
+  background-image: url("../img/volumen/Nivel.png");
+  margin: 0;
+  transition: width 0.3s ease;
+  width: 90px;
+  height: 80px;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+/* Contenedor de los créditos */
+.contenedor-creditos {
+    position: relative;
+    width: 100%;
+    height: 300px; /* altura fija del área visible */
+    overflow: hidden; /* oculta lo que se sale */
+    margin-top: 20px;
+}
+
+/* Bloque que contiene todos los textos */
+.creditos-scroll {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    animation: scroll-up 15s linear infinite; /* velocidad del scroll */
+}
+
+/* Estilos de los títulos */
+.creditos-scroll .titulo {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 20px 0;
+    color: white;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Estilos de los textos normales */
+.creditos-scroll p {
+    margin: 10px 0;
+    font-size: 20px;
+    color: white;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Animación */
+@keyframes scroll-up {
+    0% {
+        top: 100%;   /* arranca desde abajo del contenedor */
+    }
+    100% {
+        top: -100%;  /* termina arriba del contenedor */
+    }
+}
+
+/* 📱 Pantallas altas y angostas (por ejemplo 1600x720 o monitores verticales) */
+@media (max-width: 420px) and (min-height: 900px) {
+
+  body {
+    background-size: cover;
+    /*background-attachment: scroll;*/
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    /*justify-content: flex-start;*/
+  }
+
+  .titulos {
+    gap: 8px;
+    margin: 40px auto 20px;
+  }
+
+  .titulo_mat {
+    width: 350px;
+  }
+
+  .titulo_en {
+    width: 120px;
+  }
+
+  .titulo_matematicas {
+    width: 380px;
+  }
+
+  .botones-contenedor {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    margin: 0;
+    gap: 30px;
+  }
+
+  .boton_iniciar,
+  .boton_opcion,
+  .boton_creditos {
+    width: 180px;
+    height: 130px;
+    margin: 0;
+    text-align: center;
+    display: block;
+    flex-direction: column;
+  }
+
+  .popup-madera, .popup-madera2 {
+    width: 90%;
+    height: 800px;
+    top: 100px;
+    background-size: contain;
+  }
+
+  .titulo_opcion, .titulo_credito {
+    width: 300px;
+    height: auto;
+  }
+
+  .popup-cerrar {
+    top: 90px;
+    left: 85%;
+    width: 90px;
+    height: 90px;
+  }
+
+  .control-musica {
+    margin: 30px auto 0;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .btn-musica, .btn-musica.off {
+    width: 80px;
+    height: 80px;
+  }
+
+  .barra-contenedor {
+    width: 350px;
+    height: 70px;
+    margin: 10px auto;
+  }
+
+  .bloque, .bloque.activa {
+    width: 60px;
+    height: 70px;
+  }
+
+  .contenedor-creditos {
+    height: 250px;
+    margin-top: 40px;
+  }
+
+  .creditos-scroll .titulo {
+    font-size: 22px;
+  }
+
+  .creditos-scroll p {
+    font-size: 18px;
+  }
+}
+
+/* ===== MEDIA QUERIES PARA RESPONSIVE ===== */
+/* 📱 Dispositivos pequeños: Celulares (menores a 480px) */
+@media (max-width: 480px) {
+
+  body {
+    background-size: cover;
+    background-attachment: scroll;
+    overflow: auto;
+    /*background-repeat: no-repeat;*/
+  }
+
+  .titulos {
+    gap: 5px;
+    margin: 15px auto;
+  }
+
+  .titulo_mat {
+    width: 250px;
+  }
+
+  .titulo_en {
+    width: 100px;
+  }
+
+  .titulo_matematicas {
+    width: 280px;
+  }
+
+  .botones-contenedor {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    margin: 10px auto;
+    gap: 15px;
+  }
+
+  .boton_iniciar,
+  .boton_opcion,
+  .boton_creditos {
+    width: 180px;
+    height: 130px;
+    margin: 0;
+    text-align: center;
+  }
+
+  .boton_creditos{
+    position: fixed;
+    left: 28%;
+  }
+
+  .popup-madera, .popup-madera2 {
+    width: 95%;
+    height: 700px;
+    top: 0;
+    background-size: contain;
+  }
+
+  .titulo_opcion, .titulo_credito {
+    width: 230px;
+    height: auto;
+    margin: 20px auto 0;
+  }
+
+  .popup-cerrar {
+    top: 50px;
+    left: 85%;
+    width: 70px;
+    height: 70px;
+  }
+
+  .control-musica {
+    margin: 5px auto;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-musica, .btn-musica.off {
+    margin: 0;
+    width: 80px;
+    height: 80px;
+  }
+
+  .barra-contenedor {
+    width: 280px;
+    height: 60px;
+    margin: 0 auto;
+  }
+
+  .bloque, .bloque.activa {
+    margin: -3px -4px 9px;
+    width: 70px;
+    height: 50px;
+  }
+
+  .contenedor-creditos {
+    height: 150px;
+  }
+
+  .creditos-scroll .titulo {
+    margin: 4px 0;
+    font-size: 15px;
+  }
+
+  .creditos-scroll p {
+    font-size: 12px;
+    margin: 4px 0;
+  }
+}
+
+/* 📲 Dispositivos medianos: Tablets (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+
+  .titulo_mat {
+    width: 400px;
+  }
+
+  .titulo_en {
+    width: 130px;
+  }
+
+  .titulo_matematicas {
+    width: 450px;
+  }
+
+  .botones-contenedor {
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px auto;
+  }
+
+  .boton_iniciar,
+  .boton_opcion,
+  .boton_creditos {
+    text-align: center;
+    width: 220px;
+    height: 150px;
+    margin: 0;
+  }
+
+  .boton_creditos{
+    position: fixed;
+    left: 35%;
+  }
+
+  .popup-madera, .popup-madera2 {
+    width: 95%;
+    height: 650px;
+    top: 0;
+    background-size: contain;
+  }
+/*
+  .popup-madera, .popup-madera2 {
+    width: 650px;
+    height: 650px;
+  }*/
+
+  .control-musica {
+    margin: 5px auto;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .barra-contenedor {
+    width: 280px;
+    height: 60px;
+    margin: 0 auto;
+  }
+
+  .bloque, .bloque.activa {
+    margin: -3px -4px 9px;
+    width: 70px;
+    height: 50px;
+  }
+
+  .contenedor-creditos {
+    height: 150px;
+  }
+
+  .creditos-scroll .titulo {
+    margin: 5px 0;
+    font-size: 20px;
+  }
+
+  .creditos-scroll p {
+    font-size: 15px;
+    margin: 5px 0;
+  }
+
+  .titulo_opcion, .titulo_credito {
+    width: 300px;
+    height: auto;
+    margin-top: 4vh;
+  }
+
+  .popup-cerrar {
+    top: 60px;
+    left: 87%;
+    width: 80px;
+    height: 80px;
+  }
+}
+
+
+/* 💻 Dispositivos grandes: Laptops (769px - 1200px) */
+@media (min-width: 769px) and (max-width: 1200px) {
+
+  .titulo_mat {
+    width: 600px;
+  }
+
+  .titulo_en {
+    width: 140px;
+  }
+
+  .titulo_matematicas {
+    width: 650px;
+  }
+
+  .botones-contenedor {
+    justify-content: center;
+    gap: 20px;
+    margin: 15px auto;
+  }
+
+  .boton_iniciar,
+  .boton_opcion,
+  .boton_creditos {
+    width: 250px;
+    height: 180px;
+  }
+
+  .popup-madera, .popup-madera2 {
+    width: 700px;
+    height: 700px;
+  }
+
+  .popup-cerrar {
+    top: 80px;
+    left: 88%;
+    width: 100px;
+    height: 100px;
+  }
+
+  .btn-musica, .btn-musica.off {
+    width: 90px;
+    height: 90px;
+  }
+
+  .barra-contenedor {
+    width: 420px;
+  }
+
+  .bloque, .bloque.activa {
+    width: 70px;
+    height: 80px;
+  }
+}
+
+/* 🖥️ Pantallas grandes: PCs o monitores Full HD (más de 1200px) */
+@media (min-width: 1201px) {
+
+  .titulo_mat {
+    width: 750px;
+  }
+
+  .titulo_en {
+    width: 150px;
+  }
+
+  .titulo_matematicas {
+    width: 850px;
+  }
+
+  .boton_iniciar,
+  .boton_opcion,
+  .boton_creditos {
+    width: 280px;
+    height: 200px;
+  }
+
+  .popup-madera, .popup-madera2 {
+    width: 800px;
+    height: 800px;
+  }
+
+  .popup-cerrar {
+    width: 120px;
+    height: 120px;
+  }
+
+  .barra-contenedor {
+    width: 500px;
+  }
+
+  .bloque, .bloque.activa {
+    margin: 30px -4px 0;
+    width: 100px;
+    height: 100px;
+  }
+}

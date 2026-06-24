@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego - Quiz</title>
+    <link rel="stylesheet" href="../css/quiz.css">
+</head>
+<body>
+    <div class="contenedor">
+        <div class="contenedor-encabezado">
+            <div class="Imagen_jugador" id="Imagen_jugador">
+            </div>
+
+            <div class="rondas">
+                <span class="texto-ronda"></span>
+            </div>
+
+            <div id="cronometro" class="cronometro">
+                <div id="barra"></div>
+                <span id="tiempo">10</span>
+            </div>
+        </div>
+
+        <audio id="audio-musica" autoplay loop>
+            <source src="../audio/ambiente.mp3" type="audio/mpeg">
+       </audio>
+
+
+        <div class="contenido-principal">
+            <div class="personaje-col"></div>
+
+            <div class="contenedor-preguntas">
+                    <div id="pregunta" class="pregunta"></div>
+
+                <div class="opciones-contenedor">
+                    <button class="opcion" id="opcion1"></button>
+                    <button class="opcion" id="opcion2"></button>
+                    <button class="opcion" id="opcion3"></button>
+                    <button class="opcion" id="opcion4"></button>
+                </div>
+            </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="popup-excelente">
+        <img class="tres-estrellas" src="../img/Elementos/EstrellaC.png" alt="Tres estrellas">
+        <p class="text">Puntaje:</p>
+        <span class="puntaje" id="puntaje1"></span>
+        <button class="continuar" id="continuar-btn" style="margin-top:120px; width:250px; height:90px; cursor:pointer;"></button>
+    </div>
+
+    <div class="popup-fallaste">
+        <img class="tres-estrellas" src="../img/Elementos/EstrellaBN.png" alt="Tres estrellas">
+        <p class="text">Puntaje:</p>
+        <span class="puntaje" id="puntaje2"></span>
+        <button class="continuar" id="continuar-btn-fallaste" style="margin-top:120px; width:250px; height:90px; cursor:pointer;"></button>
+    </div>
+
+    <script src="../js/jugador.js"></script>
+    <script src="../js/prueba_quiz.js"></script>
+    <script>
+  const musica = document.getElementById("audio-musica");
+  musica.volume = 0.4; // volumen entre 0.0 (silencio) y 1.0 (máximo)
+</script>
+    <!--<script src="../js/barra_progreso.js"></script>-->
+
+</body>
+</html>

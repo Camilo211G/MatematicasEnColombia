@@ -1,0 +1,449 @@
+body{
+    background-color: black;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+.palabra_ganador{
+    width: 650px;
+    height: 100px;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.contenedor_final{
+    margin-top: 200px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.tbl_puntos{
+    background-image: url("../img/Elementos/Puntaje2.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 350px;
+    height: 300px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: 0;
+    position: absolute;
+    left: 0;
+    top: 400px;
+}
+
+.tbl_puntos2{
+    background-image: url("../img/Elementos/Puntaje1.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 350px;
+    height: 300px;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    margin: 0;
+    position: absolute;
+    right: 0;
+    top: 400px;
+}
+
+/*ESTILO CONTENEDOR ESCENARIO*/
+.contenedor_escenario{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-top: 40px;
+    margin-left: 20px;
+    margin-right: 20px;
+}   
+
+/*ESTILOS DE FLECHAS DE ESCALABILIDAD (BAJO - ALTO)*/
+.flecha_abajo{
+    width: 95px;
+    height: 120px;
+    position: fixed;
+    left: 29vw;
+    bottom: 380px;
+    animation: moverAbajo 1.8s infinite ease-in-out;
+}
+
+.flecha_arriba{
+    width: 95px;
+    height: 120px;
+    position: fixed;
+    left: 63vw;
+    bottom: 380px;
+    animation: moverArriba 1.8s infinite ease-in-out;
+}
+
+@keyframes moverAbajo {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(25px); /* Se mueve un poquito hacia abajo */
+    }
+}
+
+@keyframes moverArriba {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-25px); /* Se mueve un poquito hacia arriba */
+    }
+}
+
+/*ESTILO ESCENARIO*/
+.escenario{
+    width: 750px;
+    height: 250px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-top: 20px;
+}
+
+/*ESTILO DEL PERSONAJE RIVAL Y PROPIO PARA EL FINAL*/
+.personaje_rival{
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    left: 40vw;
+    bottom: 42vh;
+    right: 0;
+}
+
+.personaje_propio{
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    left: 51vw;
+    right: 0;
+    bottom: 45vh;
+}
+
+/*ESTILO PARA EL PUNTAJE DE LOS USUARIOS*/
+.puntaje_final, .puntaje_final2{
+    color: antiquewhite;
+    font-size: 80px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    top: 15px;
+}
+
+.puntaje_final{
+    right: 20px;
+}
+
+.puntaje_final2{
+    left: 20px;
+}
+
+/*ESTILO BOTON CONTINUAR*/
+.btn_continuar{
+    width: 250px;
+    height: 80px;
+    background-image: url("../img/Botones/Continuar.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    margin-top: 20px;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.btn_continuar:active {
+    transform: scale(0.95);
+}
+
+.puntaje1{
+    font-family:'sun', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: white;
+    font-size: 60px;
+    text-align: center;
+    position: fixed;
+    bottom: 42vh;
+    left: 0;
+    right: 80vw;
+}
+
+@font-face {
+  font-family: 'sun'; /* El nombre que usarás en font-family */
+  src: url('../font/Sunshine Tropical.ttf') format('woff2'), /* Ruta a tu archivo de fuente */
+       url('../font/Sunshine Tropical.ttf') format('ttf'); /* Otro formato para compatibilidad */
+  font-weight: normal; /* O el peso que necesites (normal, bold, 300, etc.) */
+  font-style: normal;  /* O italic */
+}
+
+.puntaje2{
+    font-family:'sun', 'Arial Narrow', Arial, sans-serif;
+    color: white;
+    font-size: 60px;
+    text-align: center;
+    position: fixed;
+    bottom: 42vh;
+    right: 0;
+    left: 80vw;
+}
+
+/*ESTILO PARA EL CONFETI*/
+canvas.confetti-canvas {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: -1 !important; /* hace que quede detrás de todo */
+  pointer-events: none; /* evita que bloquee clics o botones */
+}
+
+/* ===== MEDIA QUERIES PARA RESPONSIVE ===== */
+/* ============================= */
+/* 🌍 MEDIA QUERIES RESPONSIVE FINAL */
+/* ============================= */
+
+/* 💻 Pantallas grandes (más de 1200px) */
+@media (min-width: 1200px) {
+  .palabra_ganador {
+    width: 40vw;
+    height: 15vh;
+    margin-top: 5vh;
+  }
+
+  .contenedor_final {
+    margin-top: 20vh;
+    gap: 5vw;
+  }
+
+  .escenario {
+    width: 50vw;
+    height: 35vh;
+  }
+
+  .tbl_puntos,
+  .tbl_puntos2 {
+    width: 20vw;
+    height: 30vh;
+    top: 55vh;
+  }
+
+  .personaje_rival {
+    width: 10vw;
+    height: 10vw;
+    bottom: 45vh;
+  }
+
+  .personaje_propio {
+    width: 10vw;
+    height: 10vw;
+    bottom: 48vh;
+  }
+
+  .puntaje_final, .puntaje_final2 {
+    font-size: 5vw;
+  }
+
+  .btn_continuar {
+    margin-left: 8vw;
+    text-align: center;
+    width: 20vw;
+    height: 10vh;
+  }
+}
+
+/* 💻 Laptops y pantallas medianas (992px – 1199px) */
+@media (max-width: 1199px) and (min-width: 992px) {
+  .palabra_ganador {
+    width: 50vw;
+    height: 10vh;
+    margin-top: 6vh;
+  }
+
+  .contenedor_final {
+    flex-direction: column;
+    margin-top: 15vh;
+    gap: 4vh;
+  }
+
+  .escenario {
+    width: 60vw;
+    height: 25vh;
+  }
+
+  .tbl_puntos,
+  .tbl_puntos2 {
+    position: static;
+    width: 30vw;
+    height: 25vh;
+    margin: 2vh auto;
+  }
+
+  .puntaje_final, .puntaje_final2 {
+    font-size: 5vw;
+    top: 2vh;
+  }
+
+  .btn_continuar {
+    width: 25vw;
+    height: 10vh;
+  }
+
+  .flecha_arriba,
+  .flecha_abajo {
+    width: 8vw;
+    height: 10vh;
+    bottom: 25vh;
+  }
+
+  .personaje_propio,
+  .personaje_rival {
+    width: 10vw;
+    height: 10vw;
+    bottom: 35vh;
+  }
+
+  .puntaje1, .puntaje2 {
+    font-size: 4vw;
+  }
+}
+
+/* 📱 Tablets (768px – 991px) */
+@media (max-width: 991px) and (min-width: 768px) {
+  body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .palabra_ganador {
+    width: 60vw;
+    height: 10vh;
+    margin-top: 5vh;
+  }
+
+  .contenedor_final {
+    flex-direction: column;
+    margin-top: 10vh;
+  }
+
+  .tbl_puntos,
+  .tbl_puntos2 {
+    position: static;
+    width: 40vw;
+    height: 25vh;
+    margin: 3vh auto;
+  }
+
+  .escenario {
+    width: 70vw;
+    height: 20vh;
+  }
+
+  .personaje_propio,
+  .personaje_rival {
+    position: static;
+    width: 20vw;
+    height: 20vw;
+    margin: 3vh;
+  }
+
+  .puntaje_final, .puntaje_final2 {
+    font-size: 6vw;
+    position: static;
+    margin-top: 2vh;
+  }
+
+  .btn_continuar {
+    width: 40vw;
+    height: 10vh;
+    margin-top: 4vh;
+  }
+
+  .flecha_arriba,
+  .flecha_abajo {
+    width: 12vw;
+    height: 10vh;
+    bottom: 15vh;
+  }
+
+  .puntaje1, .puntaje2 {
+    font-size: 5vw;
+    position: static;
+    margin-top: 2vh;
+  }
+}
+
+/* 📱 Móviles (menores de 767px) */
+@media (max-width: 767px) {
+  body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .palabra_ganador {
+    width: 80vw;
+    height: auto;
+    margin-top: 4vh;
+  }
+
+  .contenedor_final {
+    flex-direction: column;
+    margin-top: 8vh;
+  }
+
+  .tbl_puntos,
+  .tbl_puntos2 {
+    position: static;
+    width: 80vw;
+    height: 25vh;
+    margin: 3vh auto;
+  }
+
+  .escenario {
+    width: 85vw;
+    height: 18vh;
+  }
+
+  .personaje_propio,
+  .personaje_rival {
+    position: static;
+    width: 25vw;
+    height: 25vw;
+    margin: 3vh 0;
+  }
+
+  .puntaje_final, .puntaje_final2 {
+    font-size: 8vw;
+    position: static;
+    margin: 2vh 0;
+  }
+
+  .btn_continuar {
+    width: 60vw;
+    height: 12vh;
+    margin-top: 4vh;
+  }
+
+  .flecha_arriba,
+  .flecha_abajo {
+    display: none; /* Oculta flechas para evitar saturación visual */
+  }
+
+  .puntaje1, .puntaje2 {
+    font-size: 6vw;
+    position: static;
+    margin-top: 1vh;
+  }
+}

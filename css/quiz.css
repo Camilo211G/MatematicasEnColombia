@@ -1,0 +1,623 @@
+body{
+    background-image: url("../img/Fondos/Montaña\ de\ Monserrate.png");
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-position: center;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.329); /* Fondo transparente */;
+}
+
+.contenedor{
+    display: flex;
+    flex-direction: column; /* Apila encabezado y contenido uno debajo del otro */
+}
+
+.contenedor-encabezado {
+    padding: 5px;
+    display: flex;             /* Hace que los elementos internos estén en fila */
+    flex-direction: row;       /* Por si acaso, asegura la fila */
+    justify-content: left; /* Distribuye los elementos a los extremos */
+    align-items: center;       /* Centra verticalmente */
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: none;
+    padding: 0;
+    outline: none;
+    gap: 0;
+}
+
+.contenido-principal {
+    margin-top: 80px;
+    margin-left: 40px;
+    margin-right: 600px;
+    display: flex;  /* Coloca las columnas una al lado de la otra */
+    gap: 20px;      /* Espacio entre las columnas */
+    padding: 30px;  /* Opcional: separa del borde */
+}
+
+/*ESTILO PARA LOS PERSONAJES ARTISTICOS*/
+.personajeArt{
+    flex: 1; /* Toma el espacio disponible */
+    display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center;     /* Centra verticalmente */
+    margin-left: 150px;
+    margin-top: -90px;
+    width: 350px;
+    height: 620px;
+    /*width:350px;height:620px*/
+}
+
+.opciones-contenedor {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* dos columnas */
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    margin-left: 200px;
+    max-width: 500px; /* opcional para que no se extiendan mucho */
+}
+
+/*DISEÑO CUADRO JUGADOR*/
+.Imagen_jugador{
+    background-image: url("../img/Elementos/Jugador.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 200px;
+    height: 150px;
+    display: flex;
+    margin-left: 50px;
+    margin-right: 0;
+}
+
+.jugador_perfil{
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    margin-left: 40px;
+    margin-top: 15px;
+    /*border-radius: 50%; /* Hace que la imagen sea circular */
+    border: 0; /* Borde blanco alrededor de la imagen */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Sombra para darle profundidad */
+    background-color: whitesmoke; /* Fondo blanco para mejorar la visibilidad */
+}
+
+/*ESTILO DEL TEXTO RONDA (N)*/
+.texto-ronda{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 34px;
+    color: white;
+    text-align: center;
+    width: 100%;
+    margin-top: 55px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px #000000; /* Sombra para mejorar la legibilidad */
+}
+
+/*DISEÑO CARTEL DE RONDAS*/
+.rondas{
+    background-image: url("../img/Elementos/Ronda.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 300px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 300px;
+    margin-left: 0;
+}
+
+/*ESTILO DE CONTENEDOR DE PREGUNTAS*/
+.contenedor-preguntas{
+    display: flex;
+    flex-direction: column; /* Apila encabezado y contenido uno debajo del otro */
+    align-items: center;
+    justify-content: center;
+    margin-left: -350px;
+    margin-top: -100px;
+    width: 100%;
+    gap : 0;
+}
+
+.pregunta{
+    background-image: url("../img/Elementos/Mensaje.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 950px;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -200px;
+    margin-right: 150px;
+    margin-left: 350px;
+    font-size: 50px;
+    color: #000050;
+    font-family: 'sun', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+@font-face {
+  font-family: 'sun'; /* El nombre que usarás en font-family */
+  src: url('../font/Heavitas.ttf') format('woff2'), /* Ruta a tu archivo de fuente */
+       url('../font/Heavitas.ttf') format('ttf'); /* Otro formato para compatibilidad */
+  font-weight: normal; /* O el peso que necesites (normal, bold, 300, etc.) */
+  font-style: normal;  /* O italic */
+}
+
+/*ESTILO DE OPCIONES*/
+.opcion{
+    color: antiquewhite;
+    font-family: 'sun', Helvetica, sans-serif;
+    font-size: 30px;
+    background-image: url("../img/Botones/Respuesta.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 400px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer; /* Cambia el cursor al pasar sobre la opción */
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    transition: transform 0.2s; /* Transición suave para el efecto */
+    background-color: transparent; /* Elimina cualquier fondo adicional */
+}
+
+.opcion:active {
+    transform: scale(0.95); /* Efecto de "presionar" */
+}
+
+/*ESTILO DE BARRA DE PROGRESO*/
+.cronometro {
+    position: absolute;
+    width: 500px;
+    height: 30px;
+    border: 2px solid #000;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-left: 800px;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+#barra {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: yellow;
+    transition: background-color 0.3s linear;
+    transform-origin: left;
+}
+
+#tiempo {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    font-weight: bold;
+}
+
+/*ESTILO PARA EL POPUP DE EXCELENTE*/
+.popup-excelente {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-image: url("../img/Escenarios/Excelente.png");
+    background-size: contain;      /* Ajusta al tamaño de la imagen */
+    background-position: center; /* Centra la imagen */
+    background-repeat: no-repeat;
+    width: 950px;
+    height: 800px;
+    display: none; /* Oculto por defecto */
+    /*display: flex; /* Para centrar el botón */
+    flex-direction: column; 
+    align-items: center;
+    justify-content: flex-end;   /* El botón se va abajo */
+    z-index: 1000;
+    background-color: transparent; /* Fondo transparente */
+}
+
+.tres-estrellas{
+    width: 450px;
+    height: auto;
+    margin-top: 250px; /* Espacio desde arriba */
+    margin-bottom: 10px; /* Espacio desde abajo */
+}
+
+.continuar{
+    background-image: url("../img/Botones/Continuar.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 350px;
+    height: 100px;
+    display: block;
+    margin-top: -60px;
+    margin-bottom: 60px; /* Espacio desde abajo */
+    transition: transform 0.2s;
+    /* 🔑 Elimina estilos por defecto del <button> */
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    outline: none;
+    cursor: pointer;
+}
+
+.continuar:active {
+    transform: scale(0.95);
+}
+
+/*ESTILOS PARA EL POPUP DE FALLASTE*/
+.popup-fallaste{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-image: url("../img/Escenarios/Fallaste.png");
+    background-size: contain;      /* Ajusta al tamaño del div */
+    background-position: center; /* Centra la imagen */
+    background-repeat: no-repeat;
+    width: 950px;
+    height: 800px;
+    display: none; /* Oculto por defecto */
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;   /* El botón se va abajo */
+    z-index: 1000;
+    background-color: transparent; /* Fondo transparente */
+    transition: all 0.9s ease;
+}
+
+.text{
+    display: flex;
+    font-size: 70px;
+    color: white;
+    text-align: center;
+    margin-top: 5px;
+    margin-bottom: 30px;
+    font-family:'sun', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.puntaje{
+    font-weight: bold;
+    display: flex;
+    font-size: 60px;
+    color: white;
+    text-align: center;
+    margin-top: -35px;
+    margin-bottom: -70px;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.705); /* Oscurece el fondo */
+    z-index: 900; /* Debe estar debajo del popup (que es 1000) */
+    display: none; /* Por defecto no se ve */
+}
+
+/* ===== MEDIA QUERIES PARA RESPONSIVE ===== */
+/* ============================= */
+/* 🌍 MEDIA QUERIES RESPONSIVE */
+/* ============================= */
+
+/* 💻 Pantallas grandes (más de 1200px) */
+@media (min-width: 1200px) {
+  .contenido-principal {
+    margin: 8vh 30vw 0 5vw;
+    padding: 3vh 2vw;
+    gap: 2vw;
+  }
+
+  .pregunta {
+    width: 60vw;
+    height: 40vh;
+    font-size: 3vw;
+  }
+
+  .rondas {
+    width: 25vw;
+    height: 20vh;
+    margin-right: 20vw;
+  }
+
+  .cronometro {
+    width: 30vw;
+    margin-left: 60vw;
+  }
+}
+
+/* 💻 Laptops y pantallas medianas (entre 992px y 1199px) */
+@media (max-width: 1199px) and (min-width: 992px) {
+
+  body{
+    background-attachment: scroll;
+  }
+  .contenido-principal {
+    flex-direction: column;
+    align-items: center;
+    margin: 10vh auto 0 auto;
+    gap: 3vh;
+  }
+
+  .personajeArt {
+    margin: 0 auto;
+  }
+
+  .pregunta {
+    width: 70vw;
+    height: 40vh;
+    font-size: 3.5vw;
+    margin: 0 auto;
+  }
+
+  .opciones-contenedor {
+    grid-template-columns: 1fr;
+    gap: 2vh;
+    margin: 5vh auto;
+  }
+
+  .opcion {
+    width: 50vw;
+    height: 10vh;
+    font-size: 2.2vw;
+  }
+
+  .cronometro {
+    width: 40vw;
+    margin: 0 auto;
+    left: 30vw;
+  }
+}
+
+/* 📱 Tablets (entre 768px y 991px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .cronometro {
+    width: 40vw;
+    margin: 0 auto;
+    top: 17vh;
+    left: 27vw;
+  }
+
+  .contenido-principal {
+    flex-direction: column;
+    align-items: center;
+    margin: 10vh 0 0 0;
+  }
+
+  .contenedor-preguntas{
+    display: flex;
+    flex-direction: column; /* Apila encabezado y contenido uno debajo del otro */
+    align-items: center;
+    justify-content: center;
+    margin-left: 10vw;
+    margin-right: 5vw;
+    margin-top: 10vh;
+    margin-bottom: -20vh;
+    width: 80vw;
+    gap : 0;
+    position: fixed;
+    /*z-index: 5;*/
+  }
+
+  .pregunta {
+    width: 80vw;
+    height: 35vh;
+    font-size: 6vw;
+  }
+
+  .personajeArt{
+    position: fixed;
+    top: 60vh;
+    right: 64vw;
+    width: 30vw;
+    height: 35vh;
+    z-index: 5;
+  }
+
+  .tres-estrellas{
+    width: 350px;
+    height: auto;
+    margin-top: 250px; /* Espacio desde arriba */
+    margin-bottom: 20px; /* Espacio desde abajo */
+  }
+
+  .puntaje{
+    font-weight: bold;
+    display: flex;
+    text-align: center;
+    margin-top: -35px;
+    margin-bottom: -70px;
+  }
+
+  .opciones-contenedor {
+    grid-template-columns: 1fr;
+    gap: 0;
+    border: none;
+    margin-left: 55vw;
+    margin-top: 0;
+    /*max-width: 100%;
+    max-height: 30vh;*/
+    /*margin-top: -15vh;*/
+    z-index: 20;
+  }
+
+/*SE MODIFICO EL TAMAÑO*/
+  .opcion {
+    border: none;
+    width: 30vw;
+    height: 9vh;
+    margin: 0;
+    font-size: 2.8vw;
+    border-radius: 8px;
+    padding: 0;
+  }
+
+  .rondas {
+    display: flex;
+    width: 40vw;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cronometro {
+    width: 50vw;
+    margin: 0 auto;
+  }
+
+  .text {
+    font-size: 6vw;
+  }
+
+  .popup-excelente,
+  .popup-fallaste {
+    width: 80vw;
+    height: 70vh;
+  }
+
+  .continuar {
+    width: 40vw;
+    height: 5vh;
+  }
+}
+
+/* 🎯 Media query para pantallas entre 481px y 768px */
+/*@media (min-width: 481px) and (max-width: 768px) { 
+  body {
+    background-attachment: scroll;
+    overflow-x: hidden;
+  }
+
+  .contenido-principal {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 10vh auto 0 auto;
+    width: 100%;
+  }
+
+  /* ✅ Antes estaba fixed: eso causaba clics erróneos 
+  .contenedor-preguntas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 5vh auto;
+    width: 85vw;
+    gap: 2vh;
+    position: relative; /* ← ya no se sale del flujo 
+    z-index: 10;
+  }
+
+  .pregunta {
+    width: 100%;
+    min-height: 15vh;
+    font-size: 4vw;
+    text-align: center;
+  }
+
+  /* ✅ Personaje decorativo sin bloquear clics 
+  .personajeArt {
+    position: absolute;
+    top: 60vh;
+    left: 2vw;
+    width: 30vw;
+    height: 30vh;
+    z-index: 5; /* detrás de botones 
+    pointer-events: none; /* ← no intercepta clics 
+  }
+
+  .tres-estrellas {
+    width: 60vw;
+    height: auto;
+    margin-top: 8vh;
+    margin-bottom: 2vh;
+  }
+
+  .puntaje {
+    font-weight: bold;
+    text-align: center;
+    margin-top: 1vh;
+    margin-bottom: 3vh;
+  }
+
+  .opciones-contenedor {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2vh;
+    width: 80%;
+    margin: 0 auto;
+    justify-items: center;
+    z-index: 20; /* encima del fondo 
+  }
+
+  .opcion {
+    width: 70%;
+    height: 10vh;
+    font-size: 2.8vw;
+    margin: 0;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .opcion:hover {
+    transform: scale(1.05);
+  }
+
+  .rondas {
+    width: 30vw;
+    height: auto;
+    margin: 2vh auto;
+  }
+
+  .cronometro {
+    width: 60vw;
+    margin: 0 auto;
+  }
+
+  .popup-excelente,
+  .popup-fallaste {
+    width: 85vw;
+    height: 70vh;
+    left: 50%;
+    top: 15vh;
+    transform: translateX(-50%);
+    position: fixed;
+    z-index: 100;
+  }
+
+  .continuar {
+    width: 45vw;
+    height: 8vh;
+  }
+}
+*/

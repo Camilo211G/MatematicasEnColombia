@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final - Quiz</title>
+    <link rel="stylesheet" href="../css/final.css">
+</head>
+<body>
+    <div class="Ganador">
+        <img class="palabra_ganador" src="../img/Palabras/Ganador.png" alt="Ganador">
+    </div>
+
+    <div class="contenedor_final">
+        <p class="puntaje1">puntaje</p>
+        <div class="tbl_puntos">
+            <span class="puntaje_final" id="puntaje-final"></span>
+        </div>
+        <div class="contenedor_escenario">
+            <img class="flecha_abajo" src="../img/Elementos/Bajo.png" alt="Flecha abajo">
+            <div id="escenario_contenedor" class="escenario_contenedor">
+            </div>
+                <img class="escenario" src="../img/Escenarios/Top.png" alt="Escenario del top">
+            <img class="flecha_arriba" src="../img/Elementos/Arriba.png" alt="Flecha arriba">
+        </div>
+        <p class="puntaje2">puntaje</p>
+        <div class="tbl_puntos2">
+            <span class="puntaje_final2" id="puntaje-final2"></span>
+        </div>
+    </div>
+
+    <button class="btn_continuar" id="btn_continuar"></button>
+
+    <!-- Librería de confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Tu archivo JS -->
+  <script src="../js/confeti.js"></script>
+    <script src="../js/final.js"></script>
+
+</body>
+</html>
